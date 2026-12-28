@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Vegas Sportswear | Gear that wins every game</title>
+    <meta name="description" content="Badminton, football, gym and fitness sportswear for players, clubs, schools and academies. Order on WhatsApp.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-2: #111111;
+            --bg-3: #1a1a1a;
+            --card: #161616;
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #f5f5f5;
+            --muted: #9a9a9a;
+            --accent: #e11d2e;
+            --accent-2: #ff2d3f;
+            --wa: #25D366;
+            --wa-dark: #1ebe5a;
+            --gold: #f5b301;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(225, 29, 46, 0.35);
+        }
+
+        .logo-text h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.62rem;
+            color: var(--muted);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .header-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--wa);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+        }
+
+        .header-cta:hover {
+            background: var(--wa-dark);
+            transform: translateY(-2px);
+        }
+
+        .header-cta i {
+            font-size: 1.1rem;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            padding: 70px 0 60px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(225, 29, 46, 0.18), transparent 45%),
+                radial-gradient(circle at 10% 90%, rgba(245, 179, 1, 0.08), transparent 40%),
+                var(--bg);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 34px 34px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(225, 29, 46, 0.12);
+            border: 1px solid rgba(225, 29, 46, 0.35);
+            color: var(--accent-2);
+            padding: 7px 16px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h2 {
+            font-size: clamp(2.4rem, 7vw, 4rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h2 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 560px;
+            margin-bottom: 34px;
+            font-weight: 400;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-wa {
+            background: var(--wa);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-wa:hover {
+            background: var(--wa-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent-2);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 45px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat strong {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.1;
+        }
+
+        .hero-stat span {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* ========== SECTION BASE ========== */
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-alt {
+            background: var(--bg-2);
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 50px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--accent-2);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-head h3 {
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        /* ========== SPORT PICKER ========== */
+        .sport-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .sport-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px 18px;
+            text-align: center;
+            transition: all 0.35s;
+            cursor: pointer;
+            display: block;
+        }
+
+        .sport-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(225, 29, 46, 0.5);
+            background: linear-gradient(180deg, var(--card), rgba(225, 29, 46, 0.08));
+        }
+
+        .sport-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 16px;
+            background: rgba(225, 29, 46, 0.12);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            color: var(--accent-2);
+            transition: all 0.35s;
+        }
+
+        .sport-card:hover .sport-icon {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .sport-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .sport-card p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        /* ========== PRODUCT CARDS ========== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.35s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(225, 29, 46, 0.45);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-img {
+            height: 160px;
+            background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            color: rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.5));
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .product-info p {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .product-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--wa);
+            font-weight: 700;
+            font-size: 0.82rem;
+            transition: gap 0.3s;
+        }
+
+        .product-cta:hover {
+            gap: 12px;
+            color: var(--wa-dark);
+        }
+
+        /* ========== HOW TO ORDER ========== */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .step-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px 26px;
+            position: relative;
+            transition: all 0.35s;
+        }
+
+        .step-card:hover {
+            border-color: rgba(225, 29, 46, 0.45);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(225, 29, 46, 0.3);
+        }
+
+        .step-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* ========== BULK ORDER CTA ========== */
+        .bulk-banner {
+            background: linear-gradient(120deg, #1a0505, var(--accent));
+            border-radius: 24px;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bulk-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .bulk-banner > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .bulk-banner h3 {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .bulk-banner p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 540px;
+            margin: 0 auto 26px;
+            font-size: 0.98rem;
+        }
+
+        .bulk-banner .btn {
+            background: #fff;
+            color: var(--accent);
+        }
+
+        .bulk-banner .btn:hover {
+            background: var(--bg);
+            color: #fff;
+        }
+
+        /* ========== POLICIES ========== */
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .policy-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.35s;
+        }
+
+        .policy-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .policy-card h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-card h4 i {
+            color: var(--accent-2);
+            font-size: 0.95rem;
+        }
+
+        .policy-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #050505;
+            padding: 50px 0 30px;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo .logo-icon {
+            width: 36px;
+            height: 36px;
+            font-size: 1rem;
+        }
+
+        .footer-logo h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .footer-inner p {
+            font-size: 0.82rem;
+            color: var(--muted);
+            max-width: 420px;
+        }
+
+        .footer-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--wa);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .footer-wa:hover {
+            color: var(--wa-dark);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        /* ========== FLOATING WHATSAPP ========== */
+        .wa-float {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 3000;
+            width: 64px;
+            height: 64px;
+            background: var(--wa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 2rem;
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s;
+            animation: waPulse 2.2s infinite;
+        }
+
+        .wa-float:hover {
+            background: var(--wa-dark);
+            transform: scale(1.1);
+        }
+
+        @keyframes waPulse {
+            0%, 100% { box-shadow: 0 10px 28px rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 10px 42px rgba(37, 211, 102, 0.9); }
+        }
+
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 900px) {
+            .sport-grid { grid-template-columns: repeat(2, 1fr); }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-grid { grid-template-columns: 1fr; }
+            .policies-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 16px; }
+            .header-inner { padding: 12px 0; }
+            .logo-text h1 { font-size: 1rem; }
+            .logo-text span { font-size: 0.56rem; letter-spacing: 0.8px; }
+            .logo-icon { width: 36px; height: 36px; font-size: 1rem; }
+            .header-cta { padding: 9px 14px; font-size: 0.78rem; }
+            .header-cta span { display: none; }
+
+            .hero { padding: 50px 0 45px; }
+            .hero h2 { letter-spacing: -1px; }
+            .hero p { font-size: 0.95rem; }
+            .hero-buttons { flex-direction: column; align-items: stretch; }
+            .btn { width: 100%; padding: 14px 22px; font-size: 0.9rem; }
+            .hero-stats { gap: 22px; margin-top: 35px; }
+            .hero-stat strong { font-size: 1.3rem; }
+
+            .section { padding: 55px 0; }
+            .section-head { margin-bottom: 36px; }
+
+            .sport-grid { gap: 10px; }
+            .sport-card { padding: 20px 12px; border-radius: 14px; }
+            .sport-icon { width: 50px; height: 50px; font-size: 1.4rem; border-radius: 12px; margin-bottom: 12px; }
+            .sport-card h4 { font-size: 0.95rem; }
+            .sport-card p { font-size: 0.74rem; }
+
+            .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .product-img { height: 120px; font-size: 2.4rem; }
+            .product-info { padding: 14px; }
+            .product-info h4 { font-size: 0.9rem; }
+            .product-info p { font-size: 0.74rem; }
+
+            .step-card { padding: 26px 22px; }
+            .bulk-banner { padding: 38px 22px; border-radius: 18px; }
+            .policy-card { padding: 22px; }
+            .policy-card h4 { font-size: 0.95rem; }
+            .policy-card p { font-size: 0.8rem; }
+
+            .wa-float { width: 58px; height: 58px; font-size: 1.8rem; bottom: 16px; right: 16px; }
+        }
+
+        @media (max-width: 380px) {
+            .sport-grid { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            <div class="logo-text">
+                <h1>Vegas Sportswear</h1>
+                <span>Gear that wins every game</span>
+            </div>
+        </a>
+        <a href="https://wa.me/918679574771" target="_blank" class="header-cta">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chat on WhatsApp</span>
+        </a>
+    </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-trophy"></i> Trusted by clubs & academies</span>
+            <h2>Gear that <span class="highlight">wins</span> every game</h2>
+            <p>Badminton, football, gym and fitness sportswear for players, clubs, schools and academies. Tell us what you need — we reply fast on WhatsApp with the best price.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/918679574771?text=Hi%20Vegas%20Sportswear%2C%20I%20want%20to%20enquire%20about%20sportswear." target="_blank" class="btn btn-wa">
+                    <i class="fab fa-whatsapp"></i> Tell us what you need
+                </a>
+                <a href="#sports" class="btn btn-outline">
+                    Pick your sport <i class="fas fa-arrow-down"></i>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <strong>Best quality</strong>
+                    <span>Strong, long-lasting gear</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>Quick replies</strong>
+                    <span>Price, stock & sizes</span>
+                </div>
+                <div class="hero-stat">
+                    <strong>Bulk orders</strong>
+                    <span>Special team quotes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PICK YOUR SPORT ========== -->
+<section class="section section-alt" id="sports">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-label">Shop by sport</span>
+            <h3>What do you play?</h3>
+            <p>Tap any sport to ask for price and stock on WhatsApp.</p>
+        </div>
+        <div class="sport-grid">
+            <a href="https://wa.me/918679574771?text=Hi%2C%20I%20need%20badminton%20sportswear.%20Please%20share%20price%20and%20stock." target="_blank" class="sport-card">
+                <div class="sport-icon"><i class="fas fa-feather-alt"></i></div>
+                <h4>Badminton</h4>
+                <p>Rackets, shuttles, strings, grips and bags for club and pro play.</p>
+            </a>
+            <a href="https://wa.me/918679574771?text=Hi%2C%20I%20need%20football%20sportswear.%20Please%20share%20price%20and%20stock." target="_blank" class="sport-card">
+                <div class="sport-icon"><i class="fas fa-futbol"></i></div>
+                <h4>Football</h4>
+                <p>Balls, boots, shin guards and training gear for every level.</p>
+            </a>
+            <a href="https://wa.me/918679574771?text=Hi%2C%20I%20need%20gym%20and%20fitness%20sportswear.%20Please%20share%20price%20and%20stock." target="_blank" class="sport-card">
+                <div class="sport-icon"><i class="fas fa-dumbbell"></i></div>
+                <h4>Gym & Fitness</h4>
+                <p>Dumbbells, mats, resistance bands and home gym essentials.</p>
+            </a>
+            <a href="https://wa.me/918679574771?text=Hi%2C%20I%20need%20team%20or%20bulk%20sportswear.%20Please%20share%20a%20quote." target="_blank" class="sport-card">
+                <div class="sport-icon"><i class="fas fa-users"></i></div>
+                <h4>Team & Bulk</h4>
+                <p>Special quotes for clubs, schools, colleges and academies.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<section class="section" id="products">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-label">Everything for the field</span>
+            <h3>Popular gear</h3>
+            <p>Tap any item to ask for price and stock on WhatsApp.</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img"><i class="fas fa-feather-alt"></i></div>
+                <div class="product-info">
+                    <h4>Badminton Rackets</h4>
+                    <p>Lightweight, durable rackets for beginners to pro players.</p>
+                    <a href="https://wa.me/918679574771?text=Hi%2C%20I%20want%20to%20enquire%20about%20badminton%20rackets." target="_blank" class="product-cta">
+                        Ask on WhatsApp <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><i class="fas fa-futbol"></i></div>
+                <div class="product-info">
+                    <h4>Football Balls</h4>
+                    <p>Match-grade and training balls in all sizes.</p>
+                    <a href="https://wa.me/918679574771?text=Hi%2C%20I%20want%20to%20enquire%20about%20football%20balls." target="_blank" class="product-cta">
+                        Ask on WhatsApp <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><i class="fas fa-dumbbell"></i></div>
+                <div class="product-info">
+                    <h4>Gym Essentials</h4>
+                    <p>Dumbbells, mats, bands and more for home or gym.</p>
+                    <a href="https://wa.me/918679574771?text=Hi%2C%20I%20want%20to%20enquire%20about%20gym%20essentials." target="_blank" class="product-cta">
+                        Ask on WhatsApp <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><i class="fas fa-shoe-prints"></i></div>
+                <div class="product-info">
+                    <h4>Sports Footwear</h4>
+                    <p>Comfortable, grippy shoes for multiple sports.</p>
+                    <a href="https://wa.me/918679574771?text=Hi%2C%20I%20want%20to%20enquire%20about%20sports%20footwear." target="_blank" class="product-cta">
+                        Ask on WhatsApp <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== HOW TO ORDER ========== -->
+<section class="section section-alt" id="how-to-order">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-label">How to order</span>
+            <h3>Simple. Fast. On WhatsApp.</h3>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h4>Tell us what you need</h4>
+                <p>Sport, item, brand, size and quantity. Just send a message on WhatsApp.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h4>Get your price</h4>
+                <p>We send options, photos and the best price for your requirement.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h4>We deliver to you</h4>
+                <p>Packed safely and shipped to your door across India.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== BULK ORDER CTA ========== -->
+<section class="section">
+    <div class="container">
+        <div class="bulk-banner">
+            <h3>Buying for a team?</h3>
+            <p>Clubs, schools, colleges and academies get special quotes on bulk orders. Tell us your list and we'll send a custom quote.</p>
+            <a href="https://wa.me/918679574771?text=Hi%2C%20I%20need%20a%20bulk%20order%20quote%20for%20my%20team%2Facademy." target="_blank" class="btn">
+                <i class="fab fa-whatsapp"></i> Get a team quote
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== POLICIES ========== -->
+<section class="section section-alt" id="policies">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-label">Policies</span>
+            <h3>The fine print</h3>
+        </div>
+        <div class="policies-grid">
+            <div class="policy-card">
+                <h4><i class="fas fa-file-contract"></i> Terms of service</h4>
+                <p>Vegas Sportswear sells sports equipment and sportswear. All products, prices and delivery times are confirmed with you on WhatsApp before you pay. Prices depend on the product, brand and quantity.</p>
+            </div>
+            <div class="policy-card">
+                <h4><i class="fas fa-undo-alt"></i> Cancellation & refund</h4>
+                <p>You can cancel before your order is shipped. If an item arrives damaged or wrong, tell us within 48 hours with photos and we will replace it or refund it. Refunds go to your original payment method within 5 to 7 working days.</p>
+            </div>
+            <div class="policy-card">
+                <h4><i class="fas fa-truck"></i> Shipping & delivery</h4>
+                <p>We deliver across India. Delivery time and any charge are shared on WhatsApp before you confirm. Tracking details are sent once your order ships.</p>
+            </div>
+            <div class="policy-card">
+                <h4><i class="fas fa-shield-alt"></i> Privacy policy</h4>
+                <p>We only use your name, number and address to process your order and talk to you about it. We never sell or share your details. This website may use Google tools and cookies to measure ad performance.</p>
+            </div>
+            <div class="policy-card">
+                <h4><i class="fas fa-exclamation-circle"></i> Disclaimer</h4>
+                <p>Photos on this page show products for reference. Exact models, colours and brands are confirmed on WhatsApp before you order.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">
+                <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+                <h4>Vegas Sportswear</h4>
+            </div>
+            <p>Badminton, football, gym and fitness sportswear for players, clubs, schools and academies. Order on WhatsApp for the best price.</p>
+            <a href="https://wa.me/918679574771" target="_blank" class="footer-wa">
+                <i class="fab fa-whatsapp"></i> +91 86795 74771
+            </a>
+            <p class="footer-copy">&copy; 2026 Vegas Sportswear. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== FLOATING WHATSAPP ========== -->
+<a href="https://wa.me/918679574771?text=Hi%20Vegas%20Sportswear%2C%20I%20want%20to%20enquire%20about%20sportswear." target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html>
